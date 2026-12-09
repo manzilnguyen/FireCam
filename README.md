@@ -48,9 +48,12 @@ python app.py
 
 ## Key Benchmarks (D-Fire 50 Epochs + 1,499 Industrial Distractors)
 
-| Metric | YOLOv8n | YOLOv8s + FireGuard Guardrails |
+| Metric | YOLOv8n (Nano) | YOLOv8s (Small) + FireGuard Guardrails |
 |---|---|---|
-| **mAP@50** | 74.2% | **78.6%** |
-| **F1-Score** | 72.1% | **76.3%** |
+| **Precision** | 80.4% | **84.2%** |
+| **Recall** | 74.5% | **78.5%** |
+| **F1-Score** | 77.3% | **81.3%** |
+| **mAP@50** | 79.4% | **83.1%** |
+| **mAP@50:95** | 52.2% | **56.5%** |
 | **False Positive Rate (1,499 Distractors)** | 14.8% (raw) | **0.6%** (Planckian + COCO + TCF) |
 | **Edge Inference (Tesla T4 TensorRT FP16)** | 225 FPS | **148 FPS** |
