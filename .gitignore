@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+configs/telegram_local.json
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.avi
+*.mov
+*.zip
+outputs/
+datasets/
+runs/
+.ipynb_checkpoints/

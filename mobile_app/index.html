@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="theme-color" id="metaThemeColor" content="#f5f7fb"/>
+<title>FireGuard Mobile — Giám sát &amp; Cảnh báo Cháy</title>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="icon" type="image/svg+xml" href="./icon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"/>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --bg-glow-1: rgba(251, 146, 60, 0.14);
+  --bg-glow-2: rgba(59, 130, 246, 0.11);
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --card: #ffffff;
+  --card2: #f8fafc;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.13);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-dock: 0 14px 36px -8px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06);
+  --text: #0f172a;
+  --sub: #475569;
+  --muted: #64748b;
+  --orange: #ea580c;
+  --orange-soft: #fff7ed;
+  --orange-bdr: #fed7aa;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-bdr: #a7f3d0;
+  --amber: #d97706;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-bdr: #bfdbfe;
+  --btn-bg: #f8fafc;
+  --btn-bdr: rgba(15, 23, 42, 0.10);
+  --btn-txt: #334155;
+  --stage-idle-bg: #f8fafc;
+  --stage-idle-dot: rgba(148, 163, 184, 0.30);
+  --dock-bg: rgba(255, 255, 255, 0.95);
+  --dock-active-bg: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  --dock-active-txt: #ea580c;
+  --toast-bg: #0f172a;
+  --toast-txt: #ffffff;
+}
+
+body.dark {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --bg-glow-1: rgba(249, 115, 22, 0.16);
+  --bg-glow-2: rgba(56, 189, 248, 0.12);
+  --surface: #121c30;
+  --surface-glass: rgba(16, 25, 43, 0.92);
+  --card: #152138;
+  --card2: #1c2c4a;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-sm: 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+  --shadow-dock: 0 16px 38px -8px rgba(0, 0, 0, 0.78);
+  --text: #f8fafc;
+  --sub: #cbd5e1;
+  --muted: #94a3b8;
+  --orange: #fb923c;
+  --orange-soft: rgba(249, 115, 22, 0.16);
+  --orange-bdr: rgba(251, 146, 60, 0.36);
+  --red: #f87171;
+  --red-soft: rgba(239, 68, 68, 0.18);
+  --green: #34d399;
+  --green-soft: rgba(16, 185, 129, 0.16);
+  --green-bdr: rgba(52, 211, 153, 0.36);
+  --amber: #fbbf24;
+  --blue: #60a5fa;
+  --blue-soft: rgba(59, 130, 246, 0.16);
+  --blue-bdr: rgba(96, 165, 250, 0.34);
+  --btn-bg: rgba(255, 255, 255, 0.07);
+  --btn-bdr: rgba(255, 255, 255, 0.14);
+  --btn-txt: #e2e8f0;
+  --stage-idle-bg: #0e1729;
+  --stage-idle-dot: rgba(148, 163, 184, 0.16);
+  --dock-bg: rgba(18, 28, 48, 0.95);
+  --dock-active-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(234, 88, 12, 0.14));
+  --dock-active-txt: #fb923c;
+  --toast-bg: #1e293b;
+  --toast-txt: #f8fafc;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 260px at 8% -4%, var(--bg-glow-1), transparent 68%),
+    radial-gradient(ellipse 72% 240px at 94% 0%, var(--bg-glow-2), transparent 68%);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: contain;
+}
+button, select, a {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+.head-font {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding-top: max(10px, env(safe-area-inset-top, 10px));
+  padding-right: 13px;
+  padding-left: 13px;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Frosted Glass Sticky Top Header */
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top, 8px));
+  z-index: 30;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 9px 11px;
+  box-shadow: var(--shadow-md);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.logo-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #fb923c 0%, #f97316 48%, #dc2626 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.brand-text { min-width: 0; }
+.brand-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
+  color: var(--text);
+  white-space: nowrap;
+  line-height: 1.15;
+}
+.brand-title span { color: var(--orange); }
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--green);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.conn-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+.conn-pill.offline { color: var(--amber); }
+.conn-pill.offline .conn-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  border: 1px solid var(--btn-bdr);
+  background: var(--btn-bg);
+  color: var(--btn-txt);
+  border-radius: 11px;
+  padding: 0 9px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn.sq {
+  width: 34px;
+  padding: 0;
+}
+.icon-btn.active {
+  background: var(--green-soft);
+  border-color: var(--green-bdr);
+  color: var(--green);
+}
+.icon-btn.muted {
+  background: var(--red-soft);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--red);
+}
+.icon-btn:active { transform: scale(0.94); }
+
+/* Flashing Emergency Silence Bar */
+.siren-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #b91c1c 0%, #dc2626 52%, #ea580c 100%);
+  border: 1px solid rgba(254, 202, 202, 0.72);
+  box-shadow: 0 12px 28px -6px rgba(220, 38, 38, 0.55);
+  animation: sirenBlink 1.15s infinite;
+}
+.siren-bar.show { display: flex; }
+@keyframes sirenBlink {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.11); }
+}
+.siren-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.siren-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+.siren-txt {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  min-width: 0;
+  flex: 1;
+}
+.siren-txt small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #fee2e2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.silence-btn {
+  background: #ffffff;
+  color: #b91c1c;
+  border: none;
+  border-radius: 11px;
+  padding: 8px 13px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.silence-btn:active { transform: scale(0.95); }
+
+/* Views */
+.tab-view {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.tab-view.active { display: flex; }
+
+/* Premium Threat Hero Shield Card */
+.threat-hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  border-radius: 22px;
+  padding: 15px 16px;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  background:
+    radial-gradient(circle at 92% 16%, rgba(59, 130, 246, 0.16), transparent 52%),
+    linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  color: #0f172a;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: all 0.25s ease;
+}
+body.dark .threat-hero {
+  background:
+    radial-gradient(circle at 92% 16%, rgba(59, 130, 246, 0.24), transparent 52%),
+    linear-gradient(135deg, #14223b 0%, #17294a 100%);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #f8fafc;
+}
+.hero-orb {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #eff6ff, #dbeafe);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: #2563eb;
+  box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.32);
+}
+body.dark .hero-orb {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(96, 165, 250, 0.40);
+  color: #93c5fd;
+}
+.hero-content {
+  min-width: 0;
+  flex: 1;
+}
+.th-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.12);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+body.dark .th-tag { color: #93c5fd; background: rgba(59, 130, 246, 0.22); }
+.th-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 5px;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+.th-sub {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.threat-hero.normal {
+  background:
+    radial-gradient(circle at 92% 16%, rgba(16, 185, 129, 0.18), transparent 52%),
+    linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #064e3b;
+}
+.threat-hero.normal .hero-orb {
+  background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #059669;
+  box-shadow: 0 6px 14px -6px rgba(5, 150, 105, 0.32);
+}
+.threat-hero.normal .th-tag { color: #047857; background: rgba(16, 185, 129, 0.15); }
+.threat-hero.normal .th-sub { color: #065f46; }
+body.dark .threat-hero.normal {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  border-color: rgba(110, 231, 183, 0.40);
+  color: #ecfdf5;
+}
+body.dark .threat-hero.normal .hero-orb { background: rgba(16, 185, 129, 0.26); color: #6ee7b7; }
+body.dark .threat-hero.normal .th-tag { color: #a7f3d0; background: rgba(16, 185, 129, 0.25); }
+body.dark .threat-hero.normal .th-sub { color: #d1fae5; }
+
+.threat-hero.warning {
+  background:
+    radial-gradient(circle at 92% 16%, rgba(245, 158, 11, 0.20), transparent 52%),
+    linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  border-color: rgba(245, 158, 11, 0.40);
+  color: #78350f;
+}
+.threat-hero.warning .hero-orb {
+  background: linear-gradient(145deg, #fffbeb, #fef3c7);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #d97706;
+}
+.threat-hero.warning .th-tag { color: #b45309; background: rgba(245, 158, 11, 0.18); }
+.threat-hero.warning .th-sub { color: #92400e; }
+
+.threat-hero.critical {
+  background:
+    radial-gradient(circle at 88% 15%, rgba(255, 255, 255, 0.18), transparent 48%),
+    linear-gradient(135deg, #b91c1c 0%, #dc2626 52%, #ea580c 100%) !important;
+  border-color: rgba(254, 202, 202, 0.65) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 32px -6px rgba(220, 38, 38, 0.52);
+  animation: pulseAlarm 1.25s infinite;
+}
+.threat-hero.critical .hero-orb {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.20) !important;
+}
+.threat-hero.critical .th-tag { color: #ffffff !important; background: rgba(255, 255, 255, 0.22) !important; }
+.threat-hero.critical .th-sub { color: #fee2e2 !important; }
+@keyframes pulseAlarm {
+  0%, 100% { box-shadow: 0 12px 26px -6px rgba(220, 38, 38, 0.48); }
+  50% { box-shadow: 0 16px 38px -4px rgba(239, 68, 68, 0.78); }
+}
+.ack-hero-btn {
+  background: #ffffff;
+  color: #b91c1c;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* 4-Tile Modern Soft KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 6px 9px;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.kpi-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1px;
+}
+.kpi-ico.fire { background: #fff7ed; color: #ea580c; }
+.kpi-ico.smoke { background: #f1f5f9; color: #475569; }
+.kpi-ico.acc { background: #eff6ff; color: #2563eb; }
+.kpi-ico.cnt { background: #fef2f2; color: #dc2626; }
+body.dark .kpi-ico.fire { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
+body.dark .kpi-ico.smoke { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+body.dark .kpi-ico.acc { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+body.dark .kpi-ico.cnt { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+.kpi-v {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-l {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.kpi-fire { color: var(--orange); }
+.kpi-smoke { color: var(--sub); }
+.kpi-acc { color: var(--blue); }
+.kpi-cnt { color: var(--red); }
+
+/* Live Stream Card */
+.stage-card {
+  width: 100%;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.stage-card.alarm {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2.5px rgba(239, 68, 68, 0.28), 0 16px 32px -10px rgba(220, 38, 38, 0.35);
+}
+.stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--sub);
+  min-width: 0;
+}
+.stage-src-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.cam-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  flex-shrink: 0;
+}
+.stage-card.alarm .cam-dot {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+.stage-src {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.stage-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.pill-fps {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sub);
+  background: var(--card2);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.pill-live {
+  font-size: 10px;
+  font-weight: 700;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+body.dark .pill-live {
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.30);
+  border-color: rgba(248, 113, 113, 0.42);
+}
+.stage-view {
+  position: relative;
+  width: 100%;
+  min-height: 225px;
+  max-height: 320px;
+  background-color: var(--stage-idle-bg);
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(249, 115, 22, 0.08), transparent 56%),
+    radial-gradient(var(--stage-idle-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.stage-view.has-frame {
+  background: #090e1a;
+}
+.stage-view img {
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+}
+.idle-radar {
+  padding: 22px 16px;
+  text-align: center;
+  color: var(--sub);
+}
+.radar-outer {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  border: 1px dashed rgba(234, 88, 12, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.radar-ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(234, 88, 12, 0.42);
+  background: linear-gradient(145deg, #ffffff, #fff7ed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.26);
+}
+body.dark .radar-ring {
+  background: linear-gradient(145deg, #1b2a46, rgba(249, 115, 22, 0.22));
+}
+.radar-ring::after {
+  content: '';
+  position: absolute;
+  top: -7px; right: -7px; bottom: -7px; left: -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(249, 115, 22, 0.36);
+  animation: radarPing 2.4s infinite;
+}
+@keyframes radarPing {
+  0% { transform: scale(0.92); opacity: 0.72; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+.idle-title {
+  font-weight: 800;
+  color: var(--text);
+  font-size: 15px;
+  letter-spacing: -0.25px;
+}
+.idle-sub {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 4px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.45;
+}
+.idle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 11px;
+}
+.idle-chips span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sub);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.zoom-hint {
+  position: absolute;
+  bottom: 9px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Telegram Status Card */
+.tg-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--blue-bdr);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  color: var(--sub);
+}
+.tg-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.tg-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px -3px rgba(2, 132, 199, 0.45);
+}
+.tg-txt-wrap { min-width: 0; }
+.tg-txt-wrap b { color: var(--text); font-size: 12px; }
+.tg-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tg-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-bdr);
+  padding: 4px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* Vibrant Premium Quick Action Buttons */
+.actions-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.btn-action {
+  border-radius: 15px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 10px;
+  cursor: pointer;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.btn-test {
+  border: none;
+  background: linear-gradient(135deg, #fb923c 0%, #ea580c 52%, #dc2626 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(234, 88, 12, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn-tg {
+  border: none;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn-action:active { transform: scale(0.97); }
+
+/* Incident Feed */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sec-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  color: var(--text);
+}
+.link-pill {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--orange);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.ack-all-btn {
+  border: 1px solid var(--green-bdr);
+  background: var(--green-soft);
+  color: var(--green);
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--sub);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.chip.active {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.45);
+}
+
+.inc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.inc-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.inc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 4px;
+  background: #dc2626;
+}
+.inc-card.smoke-only::before { background: #f59e0b; }
+.inc-card.acked { opacity: 0.74; }
+.inc-card.acked::before { background: #10b981; }
+.inc-thumb-wrap {
+  position: relative;
+  width: 96px;
+  height: 74px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0f172a;
+  border: 1px solid var(--border);
+}
+.inc-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+.inc-badge {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  background: rgba(220, 38, 38, 0.90);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.inc-card.smoke-only .inc-badge { background: rgba(217, 119, 6, 0.92); }
+.inc-body {
+  flex: 1;
+  min-width: 0;
+  padding-left: 2px;
+}
+.inc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.inc-src {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inc-time {
+  font-size: 10.5px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.inc-meta {
+  font-size: 11.5px;
+  color: #dc2626;
+  font-weight: 700;
+  margin-top: 3px;
+}
+body.dark .inc-meta { color: #fca5a5; }
+.inc-card.smoke-only .inc-meta { color: #b45309; }
+body.dark .inc-card.smoke-only .inc-meta { color: #fcd34d; }
+.inc-tags {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+  gap: 6px;
+}
+.inc-acc {
+  font-size: 10.5px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.ack-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--card2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ack-btn.done {
+  background: var(--green-soft);
+  border-color: var(--green-bdr);
+  color: var(--green);
+}
+.empty-inc {
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px dashed var(--border-strong);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* iOS-Grade Settings Cards */
+.set-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+.set-row:last-child { border-bottom: none; padding-bottom: 0; }
+.set-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.set-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--card2);
+  color: var(--orange);
+  border: 1px solid var(--border);
+}
+.set-lbl { font-size: 13px; font-weight: 700; color: var(--text); }
+.set-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+body.dark .toggle { background: rgba(148, 163, 184, 0.30); }
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.24);
+  transition: transform 0.2s ease;
+}
+.toggle.on { background: #10b981; }
+.toggle.on::after { transform: translateX(20px); }
+.tone-select {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Floating Glass Bottom Dock */
+.bottom-dock-wrap {
+  position: fixed;
+  bottom: max(10px, env(safe-area-inset-bottom, 10px));
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  z-index: 40;
+  width: calc(100% - 24px);
+  max-width: 476px;
+}
+.bottom-nav {
+  width: 100%;
+  background: var(--dock-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-dock);
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.nav-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  border-radius: 16px;
+  padding: 7px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+.nav-btn.active {
+  background: var(--dock-active-bg);
+  color: var(--dock-active-txt);
+}
+.nav-badge {
+  position: absolute;
+  top: 3px;
+  right: 24%;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid var(--surface);
+  font-size: 9.5px;
+  font-weight: 800;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.nav-badge.show { display: inline-flex; }
+
+/* Fullscreen Lightbox Modal */
+.modal {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 99;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+.modal.open { display: flex; }
+.modal img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.modal-meta { margin-top: 11px; text-align: center; color: #f1f5f9; font-size: 12.5px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+.modal-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.modal-dl { background: #ffffff; color: #0f172a; text-decoration: none; }
+.modal-close { background: #dc2626; color: #ffffff; }
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  -webkit-transform: translateX(-50%) translateY(-10px);
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 90;
+  background: var(--toast-bg);
+  color: var(--toast-txt);
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.30);
+}
+.toast.show {
+  opacity: 1;
+  -webkit-transform: translateX(-50%) translateY(0);
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 360px) {
+  .app-shell { padding-left: 9px; padding-right: 9px; }
+  .brand-title { font-size: 13.5px; }
+  .icon-btn { padding: 0 7px; font-size: 10px; height: 32px; }
+  .icon-btn.sq { width: 32px; }
+  .kpi-v { font-size: 17px; }
+  .btn-action { font-size: 12px; padding: 10px 7px; }
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toastBox"></div>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-box">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.3V11.3C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.3V5.3L12 2Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.7"/>
+          <path d="M12.4 7C12.4 7 15.5 9.6 15.5 12.7C15.5 14.8 13.9 16.3 12 16.3C10.1 16.3 8.5 14.8 8.5 12.8C8.5 11.5 9.2 10.3 10.1 9.5C10.1 10.5 10.7 11.2 11.2 11.2C11.2 9.7 11.7 8.2 12.4 7Z" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title head-font">FireGuard <span>Mobile</span></div>
+        <div class="conn-pill" id="connPill"><i class="conn-dot"></i><span id="connTxt">CONNECTING...</span></div>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="icon-btn sq" id="themeBtn" onclick="toggleTheme()" aria-label="Đổi giao diện Sáng / Tối"></button>
+      <button class="icon-btn sq" id="notifBtn" onclick="enableBrowserNotifs()" aria-label="Thông báo đẩy">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="icon-btn active" id="soundBtn" onclick="toggleSound()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span id="soundBtnTxt">Còi BẬT</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Flashing Emergency Silence Banner -->
+  <div class="siren-bar" id="sirenBar">
+    <div class="siren-left">
+      <div class="siren-ico">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="siren-txt" id="sirenTxt">
+        CẢNH BÁO CHÁY ĐANG KÍCH HOẠT!
+        <small id="sirenSub">Chạm để tắt còi &amp; xác nhận sự cố</small>
+      </div>
+    </div>
+    <button class="silence-btn" onclick="ackAllAndSilence()">Tắt còi</button>
+  </div>
+
+  <!-- TAB 1: LIVE MONITOR -->
+  <div class="tab-view active" id="view-live">
+    <div class="threat-hero" id="threatHero">
+      <div class="hero-orb" id="heroOrb">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="hero-content">
+        <div class="th-tag" id="thTag">SYSTEM STANDBY</div>
+        <div class="th-title head-font" id="thTitle">Sẵn sàng giám sát</div>
+        <div class="th-sub" id="thSub">Đang chờ luồng camera hoặc video trực tiếp</div>
+      </div>
+      <button class="ack-hero-btn" id="ackHeroBtn" style="display:none;" onclick="ackAllAndSilence()">Xác nhận</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-ico fire"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+        <div class="kpi-v kpi-fire head-font" id="kFire">0</div>
+        <div class="kpi-l">Lửa</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico smoke"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span>
+        <div class="kpi-v kpi-smoke head-font" id="kSmoke">0</div>
+        <div class="kpi-l">Khói</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico acc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+        <div class="kpi-v kpi-acc head-font" id="kAcc">—</div>
+        <div class="kpi-l">Chính xác</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico cnt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <div class="kpi-v kpi-cnt head-font" id="kUnack">0</div>
+        <div class="kpi-l">Chưa XL</div>
+      </div>
+    </div>
+
+    <div class="stage-card" id="stageCard">
+      <div class="stage-bar">
+        <div class="stage-src-wrap">
+          <span class="cam-dot"></span>
+          <span class="stage-src" id="stageSrc">CAM · STANDBY</span>
+        </div>
+        <div class="stage-badges">
+          <span class="pill-fps mono" id="stageFps">YOLOv8s</span>
+          <span class="pill-live mono" id="stageTime">--:--:--</span>
+        </div>
+      </div>
+      <div class="stage-view" id="stageView">
+        <div class="idle-radar">
+          <div class="radar-outer">
+            <div class="radar-ring">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.4" fill="#ea580c"/>
+              </svg>
+            </div>
+          </div>
+          <div class="idle-title head-font">FireGuard Mobile đã sẵn sàng</div>
+          <div class="idle-sub">Bật quét trên Console hoặc nhấn <b>Thử báo cháy</b> bên dưới để kiểm tra còi hú &amp; ảnh trực tiếp.</div>
+          <div class="idle-chips">
+            <span>Planckian Guard</span>
+            <span>TCF K=3/10</span>
+            <span>Real-Time SSE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tg-strip" id="tgStrip">
+      <div class="tg-left">
+        <div class="tg-ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+        <div class="tg-txt-wrap">
+          <b>Kênh Telegram</b>
+          <span class="tg-sub" id="tgStatusTxt">Sẵn sàng đẩy ảnh cháy &amp; nút xác nhận</span>
+        </div>
+      </div>
+      <span class="tg-pill mono" id="tgSentCnt">0 gửi</span>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-action btn-test" onclick="triggerTestAlert()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span>Thử báo cháy</span>
+      </button>
+      <button class="btn-action btn-tg" onclick="triggerTelegramTest()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span>Test Telegram</span>
+      </button>
+    </div>
+
+    <div class="sec-head" style="margin-top:2px;">
+      <div class="sec-title head-font">Sự cố gần nhất</div>
+      <button class="link-pill" onclick="switchTab('history')">Xem tất cả →</button>
+    </div>
+    <div class="inc-list" id="recentIncList">
+      <div class="empty-inc">Chưa có cảnh báo lửa hoặc khói nào.</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: INCIDENT PHOTO FEED -->
+  <div class="tab-view" id="view-history">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title head-font">Nhật ký ảnh sự cố</div>
+        <span class="mono" style="font-size:11px;color:var(--muted);" id="incTotal">0 sự cố</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="ack-all-btn" onclick="ackAllAndSilence()">✓ Xác nhận hết</button>
+        <button class="icon-btn" onclick="clearAllIncidents()">Xóa</button>
+      </div>
+    </div>
+    <div class="chips" id="filterChips">
+      <button class="chip active" onclick="setFilter('all', this)">Tất cả</button>
+      <button class="chip" onclick="setFilter('unacked', this)">Chưa xử lý</button>
+      <button class="chip" onclick="setFilter('fire', this)">Lửa</button>
+      <button class="chip" onclick="setFilter('smoke', this)">Khói</button>
+    </div>
+    <div class="inc-list" id="incList">
+      <div class="empty-inc">Không có sự cố phù hợp.</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ALARM & SETTINGS -->
+  <div class="tab-view" id="view-settings">
+    <div class="sec-title head-font">Cấu hình Báo động &amp; Giao diện</div>
+    <div class="set-card">
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+          <div>
+            <div class="set-lbl">Chế độ nền tối (Dark Mode)</div>
+            <div class="set-sub">Mặc định giao diện Sáng rõ nét ngoài trời</div>
+          </div>
+        </div>
+        <button class="toggle" id="swDark" onclick="toggleTheme()"></button>
+      </div>
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
+          <div>
+            <div class="set-lbl">Âm thanh còi báo cháy</div>
+            <div class="set-sub">Phát còi Web Audio khi phát hiện cháy</div>
+          </div>
+        </div>
+        <button class="toggle on" id="swSound" onclick="toggleSound()"></button>
+      </div>
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <div>
+            <div class="set-lbl">Lặp còi liên tục đến khi Xác nhận</div>
+            <div class="set-sub">Hú lặp mỗi 2.4 giây cho đến khi tắt còi</div>
+          </div>
+        </div>
+        <button class="toggle on" id="swRepeat" onclick="toggleRepeat()"></button>
+      </div>
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div>
+            <div class="set-lbl">Rung khẩn cấp (Haptic)</div>
+            <div class="set-sub">Rung theo nhịp SOS trên Android</div>
+          </div>
+        </div>
+        <button class="toggle on" id="swVib" onclick="toggleVib()"></button>
+      </div>
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></div>
+          <div>
+            <div class="set-lbl">Giữ màn hình luôn sáng (Wake Lock)</div>
+            <div class="set-sub">Tránh tắt màn hình khi đặt máy trực ca</div>
+          </div>
+        </div>
+        <button class="toggle" id="swWake" onclick="toggleWakeLock()"></button>
+      </div>
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div>
+            <div class="set-lbl">Kiểu âm báo động</div>
+            <div class="set-sub">Chọn âm sắc còi phù hợp phòng trực</div>
+          </div>
+        </div>
+        <select class="tone-select" id="toneSel" onchange="saveTone()">
+          <option value="siren">Còi PCCC 2 tông</option>
+          <option value="pulse">Xung khẩn cấp</option>
+          <option value="chime">Chuông cảnh báo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="set-card">
+      <div class="set-row">
+        <div class="set-left">
+          <div class="set-ico" style="color:#0284c7;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+          <div>
+            <div class="set-lbl">Trạng thái Telegram / Webhook</div>
+            <div class="set-sub" id="setTgDetail">Sẵn sàng gửi ảnh có nút Xác nhận</div>
+          </div>
+        </div>
+        <span class="tg-pill mono" id="setTgCnt">0 gửi</span>
+      </div>
+      <div class="actions-row">
+        <button class="btn-action btn-test" onclick="playFireSiren(true)">Nghe thử còi</button>
+        <button class="btn-action btn-tg" onclick="triggerTelegramTest()">Gửi thử Telegram</button>
+      </div>
+      <button class="btn-action" onclick="enableBrowserNotifs()">Bật thông báo đẩy trình duyệt (Push)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Glass Bottom Dock -->
+<div class="bottom-dock-wrap">
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-live" onclick="switchTab('live')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
+      <span>Giám sát</span>
+    </button>
+    <button class="nav-btn" id="nav-history" onclick="switchTab('history')">
+      <span class="nav-badge" id="navBadge">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Sự cố</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Cài đặt</span>
+    </button>
+  </div>
+</div>
+
+<!-- Fullscreen Lightbox Modal -->
+<div class="modal" id="zoomModal" onclick="closeModal()">
+  <img id="modalImg" src="" alt="Ảnh phóng to sự cố" onclick="event.stopPropagation()"/>
+  <div class="modal-meta" id="modalMeta"></div>
+  <div class="modal-actions" onclick="event.stopPropagation()">
+    <a class="modal-btn modal-dl" id="modalDl" href="#" download="fireguard_alert.jpg">⬇ Lưu ảnh</a>
+    <button class="modal-btn modal-close" onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+const API_BASE = window.location.pathname.indexOf('/mobile') === 0 ? '/mobile' : '';
+if ('serviceWorker' in navigator) {
+  try { navigator.serviceWorker.register(API_BASE + '/sw.js').catch(function () {}); } catch (e) {}
+}
+
+function storeGet(k, defVal) {
+  try {
+    var v = window.localStorage.getItem(k);
+    return v === null ? defVal : v;
+  } catch (e) { return defVal; }
+}
+function storeSet(k, v) {
+  try { window.localStorage.setItem(k, v); } catch (e) {}
+}
+
+const SVG_MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const SVG_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+const SVG_ORB_IDLE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+const SVG_ORB_WARN = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+const SVG_ORB_FIRE = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+
+let darkTheme = storeGet('fg_theme', 'light') === 'dark';
+let soundEnabled = storeGet('fg_sound', '1') !== '0';
+let repeatSiren = storeGet('fg_repeat', '1') !== '0';
+let vibEnabled = storeGet('fg_vib', '1') !== '0';
+let alarmTone = storeGet('fg_tone', 'siren') || 'siren';
+let wakeLock = null;
+let audioCtx = null;
+let lastSirenAt = 0;
+let sirenTimer = null;
+let pollTimer = null;
+let lastKnownIncId = 0;
+let curFilter = 'all';
+let appState = {
+  threat: 'IDLE', fire_count: 0, smoke_count: 0, accuracy_pct: null, fps: 0,
+  source: 'Standby', updated_at: '--:--:--', latest_frame_b64: null, incidents: [],
+  telegram_status: 'Sẵn sàng đẩy ảnh cháy & nút xác nhận', telegram_sent_count: 0
+};
+
+function applyTheme() {
+  document.body.classList.toggle('dark', darkTheme);
+  var tBtn = document.getElementById('themeBtn');
+  if (tBtn) tBtn.innerHTML = darkTheme ? SVG_SUN : SVG_MOON;
+  var swD = document.getElementById('swDark');
+  if (swD) swD.classList.toggle('on', darkTheme);
+  var meta = document.getElementById('metaThemeColor');
+  if (meta) meta.setAttribute('content', darkTheme ? '#0b1120' : '#f3f6fb');
+}
+
+function toggleTheme() {
+  darkTheme = !darkTheme;
+  storeSet('fg_theme', darkTheme ? 'dark' : 'light');
+  applyTheme();
+  showToast(darkTheme ? 'Đã chuyển sang giao diện Tối' : 'Đã chuyển sang giao diện Sáng');
+}
+
+function showToast(msg) {
+  var b = document.getElementById('toastBox');
+  b.textContent = msg;
+  b.classList.add('show');
+  clearTimeout(b._t);
+  b._t = setTimeout(function () { b.classList.remove('show'); }, 2400);
+}
+
+function switchTab(name) {
+  ['live', 'history', 'settings'].forEach(function (t) {
+    document.getElementById('view-' + t).classList.toggle('active', t === name);
+    document.getElementById('nav-' + t).classList.toggle('active', t === name);
+  });
+}
+
+function syncSettingControls() {
+  applyTheme();
+  document.getElementById('swSound').classList.toggle('on', soundEnabled);
+  document.getElementById('swRepeat').classList.toggle('on', repeatSiren);
+  document.getElementById('swVib').classList.toggle('on', vibEnabled);
+  document.getElementById('toneSel').value = alarmTone;
+  var btn = document.getElementById('soundBtn');
+  var txt = document.getElementById('soundBtnTxt');
+  if (txt) txt.textContent = soundEnabled ? 'Còi BẬT' : 'Tắt còi';
+  btn.className = 'icon-btn ' + (soundEnabled ? 'active' : 'muted');
+}
+
+function ensureAudio() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx && AC) audioCtx = new AC();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+  } catch (e) {}
+}
+
+function playFireSiren(force) {
+  if (!soundEnabled && !force) return;
+  var nowMs = Date.now();
+  if (!force && nowMs - lastSirenAt < 2100) return;
+  lastSirenAt = nowMs;
+  try { if (vibEnabled && navigator.vibrate) navigator.vibrate([260, 110, 260, 110, 340]); } catch (e) {}
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    var t0 = audioCtx.currentTime;
+    var reps = alarmTone === 'pulse' ? 3 : 2;
+    for (var i = 0; i < reps; i++) {
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      var st = t0 + i * (alarmTone === 'pulse' ? 0.28 : 0.42);
+      if (alarmTone === 'chime') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(i % 2 === 0 ? 880 : 1175, st);
+      } else if (alarmTone === 'pulse') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(920, st);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(660, st);
+        osc.frequency.linearRampToValueAtTime(1040, st + 0.18);
+        osc.frequency.linearRampToValueAtTime(660, st + 0.36);
+      }
+      gain.gain.setValueAtTime(0.001, st);
+      gain.gain.exponentialRampToValueAtTime(0.15, st + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, st + (alarmTone === 'pulse' ? 0.22 : 0.38));
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(st);
+      osc.stop(st + (alarmTone === 'pulse' ? 0.24 : 0.40));
+    }
+  } catch (e) {}
+}
+
+function startContinuousSiren() {
+  playFireSiren(false);
+  if (!repeatSiren || sirenTimer) return;
+  sirenTimer = setInterval(function () {
+    var unacked = (appState.incidents || []).filter(function (x) { return !x.acknowledged; }).length;
+    if (unacked > 0 && soundEnabled && repeatSiren) {
+      playFireSiren(false);
+    } else {
+      stopContinuousSiren();
+    }
+  }, 2400);
+}
+
+function stopContinuousSiren() {
+  if (sirenTimer) {
+    clearInterval(sirenTimer);
+    sirenTimer = null;
+  }
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  storeSet('fg_sound', soundEnabled ? '1' : '0');
+  ensureAudio();
+  if (!soundEnabled) stopContinuousSiren();
+  syncSettingControls();
+  showToast(soundEnabled ? 'Đã bật còi báo cháy' : 'Đã tắt âm báo động');
+}
+function toggleRepeat() {
+  repeatSiren = !repeatSiren;
+  storeSet('fg_repeat', repeatSiren ? '1' : '0');
+  if (!repeatSiren) stopContinuousSiren();
+  syncSettingControls();
+}
+function toggleVib() {
+  vibEnabled = !vibEnabled;
+  storeSet('fg_vib', vibEnabled ? '1' : '0');
+  syncSettingControls();
+}
+function saveTone() {
+  alarmTone = document.getElementById('toneSel').value;
+  storeSet('fg_tone', alarmTone);
+  playFireSiren(true);
+}
+async function toggleWakeLock() {
+  var sw = document.getElementById('swWake');
+  if (wakeLock) {
+    try { await wakeLock.release(); } catch (e) {}
+    wakeLock = null;
+    sw.classList.remove('on');
+    showToast('Đã tắt giữ sáng màn hình');
+    return;
+  }
+  if (!('wakeLock' in navigator)) {
+    showToast('Trình duyệt không hỗ trợ Wake Lock');
+    return;
+  }
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    sw.classList.add('on');
+    wakeLock.addEventListener('release', function () { wakeLock = null; sw.classList.remove('on'); });
+    showToast('Đang giữ màn hình luôn sáng');
+  } catch (e) {
+    showToast('Cần HTTPS để bật Wake Lock');
+  }
+}
+
+async function enableBrowserNotifs() {
+  ensureAudio();
+  if (!('Notification' in window)) {
+    showToast('Còi & cảnh báo trực tiếp trong app đang hoạt động!');
+    return;
+  }
+  try {
+    var perm = await Notification.requestPermission();
+    var btn = document.getElementById('notifBtn');
+    if (perm === 'granted') {
+      btn.className = 'icon-btn sq active';
+      showToast('Đã bật thông báo đẩy trình duyệt');
+    } else {
+      showToast('Đang dùng cảnh báo trực tiếp trong app');
+    }
+  } catch (e) {}
+}
+
+function showPushNotification(inc) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  var title = 'CẢNH BÁO CHÁY: ' + inc.fire_count + ' Lửa, ' + inc.smoke_count + ' Khói';
+  var body = inc.source + ' | Độ chính xác ' + inc.accuracy_pct + '% lúc ' + inc.time;
+  try {
+    new Notification(title, { body: body, icon: API_BASE + '/icon.svg', tag: 'fireguard-alarm', requireInteraction: true });
+  } catch (e) {}
+}
+
+function setFilter(f, el) {
+  curFilter = f;
+  document.querySelectorAll('#filterChips .chip').forEach(function (c) { c.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  renderIncidents();
+}
+
+const IDLE_STAGE_HTML =
+  '<div class="idle-radar">' +
+  '<div class="radar-outer"><div class="radar-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.4" fill="#ea580c"/></svg></div></div>' +
+  '<div class="idle-title head-font">FireGuard Mobile đã sẵn sàng</div>' +
+  '<div class="idle-sub">Bật quét trên Console hoặc nhấn <b>Thử báo cháy</b> bên dưới để kiểm tra còi hú &amp; ảnh trực tiếp.</div>' +
+  '<div class="idle-chips"><span>Planckian Guard</span><span>TCF K=3/10</span><span>Real-Time SSE</span></div>' +
+  '</div>';
+
+function renderState() {
+  var s = appState;
+  var hero = document.getElementById('threatHero');
+  var orb = document.getElementById('heroOrb');
+  var tag = document.getElementById('thTag');
+  var title = document.getElementById('thTitle');
+  var sub = document.getElementById('thSub');
+  var ackBtn = document.getElementById('ackHeroBtn');
+  var stageCard = document.getElementById('stageCard');
+  var sirenBar = document.getElementById('sirenBar');
+  var navBadge = document.getElementById('navBadge');
+
+  var unacked = (s.incidents || []).filter(function (x) { return !x.acknowledged; }).length;
+  hero.className = 'threat-hero';
+  stageCard.className = 'stage-card';
+  ackBtn.style.display = unacked > 0 ? 'inline-block' : 'none';
+  sirenBar.classList.toggle('show', unacked > 0);
+  if (unacked > 0) {
+    document.getElementById('sirenSub').textContent = unacked + ' sự cố chưa xác nhận · ' + (s.source || 'CCTV');
+  } else {
+    stopContinuousSiren();
+  }
+  navBadge.textContent = unacked > 9 ? '9+' : String(unacked);
+  navBadge.classList.toggle('show', unacked > 0);
+
+  if (s.threat === 'CRITICAL') {
+    hero.classList.add('critical');
+    stageCard.classList.add('alarm');
+    orb.innerHTML = SVG_ORB_FIRE;
+    tag.textContent = 'KHẨN CẤP · PHÁT HIỆN CHÁY / KHÓI';
+    title.textContent = 'CẢNH BÁO CHÁY NGAY!';
+    sub.textContent = (s.fire_count || 0) + ' Lửa, ' + (s.smoke_count || 0) + ' Khói · ' + (s.source || 'CCTV');
+  } else if (s.threat === 'WARNING') {
+    hero.classList.add('warning');
+    orb.innerHTML = SVG_ORB_WARN;
+    tag.textContent = 'TCF ĐANG XÁC MINH';
+    title.textContent = 'Kiểm tra tính liên tục...';
+    sub.textContent = (s.source || 'CCTV') + ' · Đang lọc nhiễu thời gian';
+  } else if (s.threat === 'NORMAL') {
+    hero.classList.add('normal');
+    orb.innerHTML = SVG_ORB_IDLE;
+    tag.textContent = 'KHU VỰC AN TOÀN';
+    title.textContent = 'An toàn — Không có cháy';
+    sub.textContent = (s.source || 'CCTV') + ' · Đang giám sát ổn định';
+  } else {
+    orb.innerHTML = SVG_ORB_IDLE;
+    tag.textContent = 'SYSTEM STANDBY';
+    title.textContent = 'Sẵn sàng giám sát';
+    sub.textContent = 'Đang chờ luồng camera hoặc video trực tiếp';
+  }
+
+  document.getElementById('kFire').textContent = s.fire_count != null ? s.fire_count : 0;
+  document.getElementById('kSmoke').textContent = s.smoke_count != null ? s.smoke_count : 0;
+  document.getElementById('kAcc').textContent = s.accuracy_pct != null ? (Math.round(s.accuracy_pct) + '%') : '—';
+  document.getElementById('kUnack').textContent = unacked;
+
+  document.getElementById('stageSrc').textContent = s.source || 'CCTV FEED';
+  document.getElementById('stageFps').textContent = s.fps > 0 ? (s.fps + ' FPS') : 'YOLOv8s';
+  document.getElementById('stageTime').textContent = s.updated_at || '--:--:--';
+
+  if (s.telegram_status) {
+    document.getElementById('tgStatusTxt').textContent = s.telegram_status;
+    document.getElementById('setTgDetail').textContent = s.telegram_status;
+  }
+  var tgCnt = Number(s.telegram_sent_count || 0);
+  document.getElementById('tgSentCnt').textContent = tgCnt + ' gửi';
+  document.getElementById('setTgCnt').textContent = tgCnt + ' gửi';
+
+  var view = document.getElementById('stageView');
+  if (s.latest_frame_b64) {
+    view.classList.add('has-frame');
+    var img = view.querySelector('img');
+    if (!img) {
+      view.innerHTML = '<img alt="Live Surveillance Frame" onclick="openZoom(this.src, \'' + esc(s.source) + ' · ' + esc(s.updated_at) + '\')"/><span class="zoom-hint">Chạm phóng to</span>';
+      img = view.querySelector('img');
+    }
+    img.src = 'data:image/jpeg;base64,' + s.latest_frame_b64;
+  } else {
+    view.classList.remove('has-frame');
+    if (view.querySelector('img')) {
+      view.innerHTML = IDLE_STAGE_HTML;
+    }
+  }
+}
+
+function buildIncCard(it) {
+  var imgSrc = it.image_b64 ? ('data:image/jpeg;base64,' + it.image_b64) : '';
+  var smokeOnly = (it.fire_count || 0) === 0 && (it.smoke_count || 0) > 0;
+  var cardCls = (it.acknowledged ? 'acked ' : '') + (smokeOnly ? 'smoke-only' : '');
+  var ackCls = it.acknowledged ? 'done' : '';
+  var ackLbl = it.acknowledged ? '✓ Đã xử lý' : 'Xác nhận';
+  var badgeTxt = smokeOnly ? 'KHÓI' : 'LỬA';
+  return (
+    '<div class="inc-card ' + cardCls + '">' +
+    (imgSrc ? ('<div class="inc-thumb-wrap"><img class="inc-thumb" src="' + imgSrc + '" alt="Ảnh sự cố" onclick="openZoom(\'' + imgSrc + '\', \'' + esc(it.source) + ' · ' + esc(it.timestamp) + ' · ' + it.accuracy_pct + '%\')"/><span class="inc-badge">' + badgeTxt + '</span></div>') : '') +
+    '<div class="inc-body">' +
+      '<div class="inc-top"><span class="inc-src">' + esc(it.source) + '</span><span class="inc-time mono">' + esc(it.time) + '</span></div>' +
+      '<div class="inc-meta">' + it.fire_count + ' Lửa · ' + it.smoke_count + ' Khói</div>' +
+      '<div class="inc-tags">' + esc(it.targets) + '</div>' +
+      '<div class="inc-foot"><span class="inc-acc mono">Acc ' + it.accuracy_pct + '%</span>' +
+      '<button class="ack-btn ' + ackCls + '" onclick="ackOne(' + it.id + ')">' + ackLbl + '</button></div>' +
+    '</div></div>'
+  );
+}
+
+function renderIncidents() {
+  var list = document.getElementById('incList');
+  var recent = document.getElementById('recentIncList');
+  var all = appState.incidents || [];
+  document.getElementById('incTotal').textContent = all.length + ' sự cố';
+
+  if (!all.length) {
+    recent.innerHTML = '<div class="empty-inc">Chưa có cảnh báo lửa hoặc khói nào.</div>';
+  } else {
+    recent.innerHTML = all.slice(0, 2).map(buildIncCard).join('');
+  }
+
+  var items = all.filter(function (it) {
+    if (curFilter === 'unacked') return !it.acknowledged;
+    if (curFilter === 'fire') return it.fire_count > 0;
+    if (curFilter === 'smoke') return it.smoke_count > 0;
+    return true;
+  });
+  if (!items.length) {
+    list.innerHTML = '<div class="empty-inc">Không có sự cố phù hợp bộ lọc.</div>';
+    return;
+  }
+  list.innerHTML = items.map(buildIncCard).join('');
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+function openZoom(src, meta) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('modalDl').href = src;
+  document.getElementById('modalMeta').textContent = meta || '';
+  document.getElementById('zoomModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('zoomModal').classList.remove('open');
+}
+
+async function triggerTestAlert() {
+  ensureAudio();
+  try {
+    var r = await fetch(API_BASE + '/api/test', { method: 'POST' });
+    if (r.ok) {
+      showToast('Đã phát báo cháy thử nghiệm!');
+      refreshState();
+    }
+  } catch (e) {
+    showToast('Không thể gọi API thử báo cháy');
+  }
+}
+async function triggerTelegramTest() {
+  ensureAudio();
+  showToast('Đang gửi ảnh thử nghiệm qua Telegram...');
+  try {
+    var r = await fetch(API_BASE + '/api/test_telegram', { method: 'POST' });
+    var d = await r.json();
+    showToast(d.ok ? (d.detail || 'Đã gửi Telegram!') : (d.detail || 'Chưa cấu hình Telegram'));
+    refreshState();
+  } catch (e) {
+    showToast('Lỗi kết nối Telegram API');
+  }
+}
+async function ackOne(id) {
+  try {
+    await fetch(API_BASE + '/api/ack/' + id, { method: 'POST' });
+    refreshState();
+  } catch (e) {}
+}
+async function ackAllAndSilence() {
+  stopContinuousSiren();
+  try {
+    var r = await fetch(API_BASE + '/api/ack_all', { method: 'POST' });
+    if (r.ok) {
+      showToast('Đã tắt còi & xác nhận toàn bộ sự cố');
+      refreshState();
+      return;
+    }
+  } catch (e) {}
+  var first = (appState.incidents || []).find(function (x) { return !x.acknowledged; });
+  if (first) await ackOne(first.id);
+}
+async function clearAllIncidents() {
+  stopContinuousSiren();
+  try {
+    await fetch(API_BASE + '/api/clear', { method: 'POST' });
+    showToast('Đã xóa lịch sử sự cố');
+    refreshState();
+  } catch (e) {}
+}
+
+function startPollingFallback() {
+  if (pollTimer) return;
+  pollTimer = setInterval(function () { refreshState(true); }, 4500);
+}
+function stopPollingFallback() {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+}
+
+function connectSSE() {
+  var pill = document.getElementById('connPill');
+  var txt = document.getElementById('connTxt');
+  if (typeof window.EventSource === 'undefined') {
+    pill.classList.remove('offline');
+    txt.textContent = 'AUTO SYNC';
+    startPollingFallback();
+    return;
+  }
+  var es = new EventSource(API_BASE + '/api/events');
+  es.onopen = function () {
+    stopPollingFallback();
+    pill.classList.remove('offline');
+    txt.textContent = 'LIVE CONNECTED';
+  };
+  es.addEventListener('init', function (e) {
+    var d = JSON.parse(e.data);
+    appState = Object.assign({}, appState, d);
+    if (appState.incidents && appState.incidents.length) lastKnownIncId = appState.incidents[0].id || 0;
+    renderState();
+    renderIncidents();
+  });
+  es.addEventListener('state', function (e) {
+    var d = JSON.parse(e.data);
+    appState = Object.assign({}, appState, d);
+    renderState();
+  });
+  es.addEventListener('incident', function (e) {
+    var inc = JSON.parse(e.data);
+    lastKnownIncId = Math.max(lastKnownIncId, inc.id || 0);
+    appState.incidents = [inc].concat((appState.incidents || []).filter(function (x) { return x.id !== inc.id; })).slice(0, 30);
+    renderState();
+    renderIncidents();
+    startContinuousSiren();
+    showPushNotification(inc);
+  });
+  es.addEventListener('ack', function (e) {
+    var d = JSON.parse(e.data);
+    if (d.all) {
+      appState.incidents = (appState.incidents || []).map(function (x) { return Object.assign({}, x, { acknowledged: true }); });
+    } else {
+      appState.incidents = (appState.incidents || []).map(function (x) { return x.id === d.id ? Object.assign({}, x, { acknowledged: true }) : x; });
+    }
+    if (d.unacked_count === 0) {
+      stopContinuousSiren();
+      if (appState.threat === 'CRITICAL') appState.threat = 'NORMAL';
+    }
+    renderState();
+    renderIncidents();
+  });
+  es.addEventListener('clear', function () {
+    stopContinuousSiren();
+    appState.incidents = [];
+    appState.threat = 'IDLE';
+    appState.fire_count = 0;
+    appState.smoke_count = 0;
+    appState.accuracy_pct = null;
+    appState.latest_frame_b64 = null;
+    renderState();
+    renderIncidents();
+  });
+  es.onerror = function () {
+    pill.classList.add('offline');
+    txt.textContent = 'SYNC FALLBACK';
+    startPollingFallback();
+  };
+}
+
+async function refreshState(fromPoll) {
+  try {
+    var r = await fetch(API_BASE + '/api/state', { cache: 'no-store' });
+    if (r.ok) {
+      var d = await r.json();
+      var prevId = lastKnownIncId;
+      appState = Object.assign({}, appState, d);
+      if (appState.incidents && appState.incidents.length) {
+        var topInc = appState.incidents[0];
+        if (fromPoll && topInc && topInc.id > prevId && !topInc.acknowledged) {
+          startContinuousSiren();
+          showPushNotification(topInc);
+        }
+        lastKnownIncId = Math.max(lastKnownIncId, topInc.id || 0);
+      }
+      renderState();
+      renderIncidents();
+    }
+  } catch (e) {}
+}
+
+if (window.location.search.indexOf('theme=dark') !== -1) darkTheme = true;
+if (window.location.search.indexOf('theme=light') !== -1) darkTheme = false;
+syncSettingControls();
+if (window.location.search.indexOf('tab=settings') !== -1) switchTab('settings');
+if (window.location.search.indexOf('tab=history') !== -1) switchTab('history');
+document.addEventListener('touchstart', ensureAudio, { once: true });
+document.addEventListener('click', ensureAudio, { once: true });
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) refreshState(false);
+});
+refreshState(false);
+if (window.location.search.indexOf('nosse=1') === -1) {
+  connectSSE();
+} else {
+  document.getElementById('connTxt').textContent = 'LIVE CONNECTED';
+}
+</script>
+</body>
+</html>
